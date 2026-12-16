@@ -111,6 +111,10 @@ Terminal captures from the session. The device serial and one unrelated line are
 **4. Disable attempt and logcat capture** (see Limitations)
 ![](screenshots/adb/adb-04-disable-test.png)
 
+## Follow-up
+
+[ContextWeave](https://github.com/rahulhalder123-456/contextweave): a selection layer that abstains when unsure, built in response to this bug.
+
 ## Commands used
 
 ```powershell
