@@ -1,6 +1,7 @@
 # Pixel 9a: Smart Text Selection treats Romanized Bengali (Banglish) as a street address
 
-**Reporter:** Rahul Halder · **First documented:** 2026-12-17
+**Reporter:** Rahul Halder · **First documented:** 2026-12-17  
+**Filed with Google:** [Issue 597750451](https://issuetracker.google.com/issues/597750451) (Android Public Tracker › Text)
 
 ## Summary
 
