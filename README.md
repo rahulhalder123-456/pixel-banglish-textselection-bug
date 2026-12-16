@@ -82,8 +82,10 @@ Dotted underlines mark text the classifier picked up as an entity.
 
 ## Limitations
 
-- Disabling ASI for an A/B test was refused (`pm disable-user` has no effect on the protected
-  system package), so the component identification rests on the binding dump.
+- The A/B test of disabling ASI was inconclusive. `pm disable-user` printed
+  `new state: disabled-user`, but `pm list packages -d` did not list the package and its dump
+  still showed an `enabled=1` entry. The component identification therefore rests on the binding
+  dump, not on a disable test. ASI was re-enabled afterwards.
 - Logcat captured no classifier events during reproduction.
 
 ## Suggested fix
@@ -91,6 +93,23 @@ Dotted underlines mark text the classifier picked up as an entity.
 Add a Bengali annotator model, or lower address confidence for text detected as code-mixed or
 Romanized Indic. Or require stronger address signals (a street-type token, a postcode, a city)
 before offering a navigation action.
+
+## Raw adb evidence
+
+Terminal captures from the session. The device serial and one unrelated line are blacked out.
+
+**1. Environment and model config** (build fingerprint, ASI version, `device_config` start)
+![](screenshots/adb/adb-01-environment.png)
+
+**2. Bound classifier.** `systemTextClassifierPackage=com.google.android.as`; the AOSP default
+`com.google.android.ext.services` shows `binding=false`.
+![](screenshots/adb/adb-02-textclassification-binding.png)
+
+**3. Annotator models.** `manifest_url_annotator_*` lists 21 locales and no `bn`.
+![](screenshots/adb/adb-03-annotator-models-no-bn.png)
+
+**4. Disable attempt and logcat capture** (see Limitations)
+![](screenshots/adb/adb-04-disable-test.png)
 
 ## Commands used
 
